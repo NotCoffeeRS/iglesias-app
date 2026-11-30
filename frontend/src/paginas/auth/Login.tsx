@@ -47,8 +47,8 @@ export default function Login() {
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-fondo px-4 py-10">
       <Hojas
-        variante="arriba"
-        className="pointer-events-none absolute top-0 right-0 h-72 w-auto -scale-x-100 text-primario opacity-20"
+        variante="alta"
+        className="pointer-events-none absolute top-0 right-0 h-80 w-auto -scale-y-100 text-primario opacity-20"
       />
       <Hojas
         variante="abajo"

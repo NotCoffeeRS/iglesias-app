@@ -106,8 +106,8 @@ export default function Layout({ menu: menuCompleto }: Props) {
         ].join(' ')}
       >
         <Hojas
-          variante="arriba"
-          className="pointer-events-none absolute top-2 left-0 h-52 w-auto text-lateral-activo opacity-25"
+          variante="abajo"
+          className="pointer-events-none absolute right-0 bottom-44 h-56 w-auto -scale-x-100 text-lateral-activo opacity-25"
         />
 
         <div className="relative flex items-start justify-between px-5 pt-6 pb-4">
@@ -196,8 +196,8 @@ export default function Layout({ menu: menuCompleto }: Props) {
 
       <main className="relative min-w-0 flex-1 overflow-hidden px-4 py-6 md:px-10 md:py-8">
         <Hojas
-          variante="arriba"
-          className="pointer-events-none absolute top-0 right-0 h-72 w-auto -scale-x-100 text-primario opacity-20"
+          variante="alta"
+          className="pointer-events-none absolute top-0 right-0 h-96 w-auto -scale-y-100 text-primario opacity-20"
         />
         <Hojas
           variante="abajo"
