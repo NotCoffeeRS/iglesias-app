@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { haySesion, iniciarSesion } from '../../api/auth'
 import { ErrorApi } from '../../api/cliente'
+import Hojas from '../../componentes/Hojas'
 import Logo from '../../componentes/Logo'
 import LogoIafcj from '../../componentes/LogoIafcj'
 
@@ -14,7 +15,7 @@ function mensajeDeError(error: unknown): string {
 }
 
 const claseCampo =
-  'mt-1.5 block w-full rounded-xl border border-borde bg-superficie-2 px-3.5 py-3 text-base text-texto ' +
+  'mt-1.5 block w-full rounded-full border border-borde bg-superficie-2 px-3.5 py-3 text-base text-texto ' +
   'transition-colors focus:border-enlace focus:bg-superficie focus:outline-none focus:ring-2 focus:ring-acento'
 
 export default function Login() {
@@ -44,8 +45,10 @@ export default function Login() {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-fondo px-4 py-10">
-      <div className="w-full max-w-sm">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-fondo px-4 py-10">
+      <Hojas className="pointer-events-none absolute -top-6 right-0 h-56 w-auto rotate-12 text-rama opacity-30" />
+      <Hojas className="pointer-events-none absolute bottom-0 left-0 h-52 w-auto -scale-x-100 rotate-6 text-rama opacity-20" />
+      <div className="relative w-full max-w-sm">
         <div className="mb-8">
           <h1>
             <Logo tipo="completo" alt="Tessia" className="mx-auto h-44 w-auto sm:h-52" />
@@ -55,10 +58,10 @@ export default function Login() {
 
         <form
           onSubmit={enviar}
-          className="rounded-3xl border border-borde bg-superficie p-6 shadow-sm"
+          className="rounded-[2rem] border border-borde bg-superficie p-7 shadow-md"
           noValidate
         >
-          <h2 className="text-xl font-semibold">Iniciar sesión</h2>
+          <h2 className="font-titulo text-3xl font-semibold italic">Iniciar sesión</h2>
 
           {error && (
             <p
@@ -97,7 +100,7 @@ export default function Login() {
                 required
                 value={contrasena}
                 onChange={(e) => setContrasena(e.target.value)}
-                className={claseCampo + ' pr-12'}
+                className={claseCampo + ' px-5 pr-12'}
               />
               <button
                 type="button"
@@ -127,7 +130,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={enviando || !usuario.trim() || !contrasena}
-            className="mt-6 w-full rounded-xl bg-primario px-4 py-3 text-base font-semibold text-sobre-primario transition-colors hover:bg-primario-hover disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-6 w-full rounded-full bg-primario px-4 py-3 text-base font-semibold text-sobre-primario transition-colors hover:bg-primario-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {enviando ? 'Entrando…' : 'Entrar'}
           </button>

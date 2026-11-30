@@ -5,27 +5,45 @@
  * cambia sola según el celular. En los componentes usa siempre estos nombres
  * (bg-superficie, text-texto-suave, bg-primario text-sobre-primario...), nunca colores fijos.
  *
- * Paleta de la marca: #164E59 · #287C80 · #A9D2CC · #F1E9D8 · #FFFFFF
+ * Estilo (rediseño, fase 1): fondo crema cálido, azul como color principal, detalles dorados y beige,
+ * títulos con serifa. El logo de Tessia conserva sus propios colores.
  */
 :root {
   color-scheme: light;
-  --c-fondo: #f1e9d8;
-  --c-superficie: #ffffff;
-  --c-superficie-2: #f8f3e8;
-  /* Fila de una lista al pasar el cursor: un verde-agua suave, distinto del fondo crema. */
-  --c-resalte: #e3f0ed;
-  --c-borde: #e2d7c1;
-  --c-texto: #11343b;
-  --c-texto-suave: #4f6b6f;
-  --c-primario: #164e59;
-  --c-primario-hover: #287c80;
+  --c-fondo: #f8f2e6;
+  --c-superficie: #fffdf8;
+  --c-superficie-2: #f4ecdc;
+  /* Fila o botón al pasar el cursor: un azul muy suave, distinto del fondo crema. */
+  --c-resalte: #e7eefb;
+  --c-borde: #e6dac3;
+  --c-texto: #1c2b52;
+  --c-texto-suave: #5a6786;
+  --c-primario: #34508f;
+  --c-primario-hover: #4668b3;
   --c-sobre-primario: #ffffff;
-  --c-acento: #a9d2cc;
-  --c-acento-texto: #164e59;
-  --c-enlace: #287c80;
+  --c-acento: #dbe6f8;
+  --c-acento-texto: #22407c;
+  --c-enlace: #35529a;
   --c-peligro: #b42318;
   --c-peligro-fondo: #fdecea;
-  --c-velo: rgb(17 52 59 / 0.45);
+  --c-velo: rgb(28 43 82 / 0.45);
+  /* Menú lateral */
+  --c-lateral-1: #6e8fd0;
+  --c-lateral-2: #4a69ad;
+  --c-lateral-texto: #ffffff;
+  --c-lateral-suave: rgb(255 255 255 / 0.78);
+  --c-lateral-hover: rgb(255 255 255 / 0.16);
+  --c-lateral-borde: rgb(255 255 255 / 0.24);
+  --c-lateral-activo: #fffdf8;
+  --c-lateral-activo-texto: #1f3a78;
+  /* Tarjetas decorativas del Inicio */
+  --c-tarjeta-beige-1: #f9f0df;
+  --c-tarjeta-beige-2: #f0e0c4;
+  --c-tarjeta-azul-1: #e6eefb;
+  --c-tarjeta-azul-2: #cfdef5;
+  --c-dorado: #b98e55;
+  --c-dorado-suave: #ecd9b5;
+  --c-rama: #8aa6dc;
   /* Un color por tipo de grupo: barra y etiqueta (el nombre del tipo siempre va escrito). */
   --c-tipo-red: #287c80;
   --c-tipo-red-texto: #1b5b5f;
@@ -42,22 +60,37 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --c-fondo: #0b2227;
-    --c-superficie: #10313a;
-    --c-superficie-2: #153b44;
-    --c-resalte: #1b4a53;
-    --c-borde: #23505a;
-    --c-texto: #eaf2ef;
-    --c-texto-suave: #a5c0bc;
-    --c-primario: #a9d2cc;
-    --c-primario-hover: #c4e2dd;
-    --c-sobre-primario: #0b2227;
-    --c-acento: #287c80;
-    --c-acento-texto: #eaf2ef;
-    --c-enlace: #a9d2cc;
+    --c-fondo: #0f1829;
+    --c-superficie: #172338;
+    --c-superficie-2: #1d2c47;
+    --c-resalte: #22365a;
+    --c-borde: #2b3f63;
+    --c-texto: #e9eefb;
+    --c-texto-suave: #a9b6d4;
+    --c-primario: #a9c1f3;
+    --c-primario-hover: #c6d6f8;
+    --c-sobre-primario: #0f1829;
+    --c-acento: #2a4a85;
+    --c-acento-texto: #e3ebfb;
+    --c-enlace: #a9c1f3;
     --c-peligro: #ffb4ab;
     --c-peligro-fondo: #4a1712;
     --c-velo: rgb(0 0 0 / 0.55);
+    --c-lateral-1: #1f3563;
+    --c-lateral-2: #14244a;
+    --c-lateral-texto: #eaf0ff;
+    --c-lateral-suave: rgb(234 240 255 / 0.74);
+    --c-lateral-hover: rgb(255 255 255 / 0.1);
+    --c-lateral-borde: rgb(255 255 255 / 0.16);
+    --c-lateral-activo: #e9eefb;
+    --c-lateral-activo-texto: #14244a;
+    --c-tarjeta-beige-1: #2a2830;
+    --c-tarjeta-beige-2: #24232c;
+    --c-tarjeta-azul-1: #1f3358;
+    --c-tarjeta-azul-2: #1a2b4d;
+    --c-dorado: #d9b47a;
+    --c-dorado-suave: #4a3d2a;
+    --c-rama: #6c8bd0;
     --c-tipo-red: #5fb3b6;
     --c-tipo-red-texto: #bfe3e4;
     --c-tipo-celula: #7fc58f;
@@ -88,6 +121,15 @@
   --color-peligro: var(--c-peligro);
   --color-peligro-fondo: var(--c-peligro-fondo);
   --color-velo: var(--c-velo);
+  --color-lateral-texto: var(--c-lateral-texto);
+  --color-lateral-suave: var(--c-lateral-suave);
+  --color-lateral-hover: var(--c-lateral-hover);
+  --color-lateral-borde: var(--c-lateral-borde);
+  --color-lateral-activo: var(--c-lateral-activo);
+  --color-lateral-activo-texto: var(--c-lateral-activo-texto);
+  --color-dorado: var(--c-dorado);
+  --color-dorado-suave: var(--c-dorado-suave);
+  --color-rama: var(--c-rama);
   --color-tipo-red: var(--c-tipo-red);
   --color-tipo-red-texto: var(--c-tipo-red-texto);
   --color-tipo-celula: var(--c-tipo-celula);
@@ -100,10 +142,10 @@
   --color-tipo-area-texto: var(--c-tipo-area-texto);
 }
 
-/* Tipografías variables: títulos con Bricolage Grotesque, texto con Atkinson Hyperlegible Next. */
+/* Tipografías variables: títulos con Cormorant Garamond (serifa), texto con Atkinson Hyperlegible Next. */
 @theme {
   --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-titulo: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: 'Cormorant Garamond Variable', Georgia, 'Times New Roman', serif;
 }
 
 @layer base {
@@ -117,8 +159,7 @@
   h2,
   h3 {
     @apply font-titulo text-balance;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    line-height: 1.1;
   }
 
   :focus-visible {
