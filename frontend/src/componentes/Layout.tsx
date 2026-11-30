@@ -195,8 +195,8 @@ export default function Layout({ menu: menuCompleto }: Props) {
           className="pointer-events-none absolute top-0 right-0 h-96 w-auto -scale-y-100 text-primario opacity-20"
         />
         <Hojas
-          variante="abajo"
-          className="pointer-events-none absolute bottom-0 left-0 hidden h-72 w-auto text-primario opacity-20 md:block"
+          variante="alta"
+          className="pointer-events-none absolute bottom-0 left-0 hidden h-96 w-auto -scale-x-100 text-primario opacity-20 md:block"
         />
         <div className="relative mx-auto max-w-6xl">
           <p className="mb-5 hidden items-center gap-2.5 text-texto-suave md:flex">

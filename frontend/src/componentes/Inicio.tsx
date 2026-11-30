@@ -10,7 +10,7 @@ const FONDO_BEIGE = 'bg-[linear-gradient(135deg,var(--c-tarjeta-beige-1),var(--c
 const FONDO_AZUL = 'bg-[linear-gradient(135deg,var(--c-tarjeta-azul-1),var(--c-tarjeta-azul-2))]'
 
 /** Adorno de las tarjetas: círculos y una hoja suaves en la esquina, para darles relieve. */
-function Adorno() {
+function Adorno({ azul }: { azul: boolean }) {
   return (
     <span
       aria-hidden="true"
@@ -20,7 +20,7 @@ function Adorno() {
       <span className="absolute top-6 -right-4 h-16 w-16 rounded-full bg-dorado/10" />
       <Hojas
         variante="abajo"
-        className="absolute right-0 -bottom-2 h-32 w-auto -scale-x-100 text-dorado opacity-30"
+        className={`absolute right-0 -bottom-2 h-32 w-auto -scale-x-100 ${azul ? 'text-primario opacity-20' : 'text-dorado opacity-30'}`}
       />
     </span>
   )
@@ -42,7 +42,7 @@ function TarjetaLateral({ acceso, azul }: { acceso: EntradaMenu; azul: boolean }
       to={acceso.ruta}
       className={`${azul ? FONDO_AZUL : FONDO_BEIGE} group relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl rounded-tr-[3rem] p-5 shadow-lg shadow-primario/10 ring-1 ring-borde/70 transition hover:-translate-y-1 hover:shadow-xl xl:flex-row xl:items-center xl:gap-4`}
     >
-      <Adorno />
+      <Adorno azul={azul} />
       <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-dorado-suave text-dorado shadow-inner ring-4 ring-superficie/60">
         {acceso.icono && <Icono nombre={acceso.icono} className="h-7 w-7" />}
       </span>
@@ -66,7 +66,7 @@ function TarjetaAcceso({ acceso, azul }: { acceso: EntradaMenu; azul: boolean })
       to={acceso.ruta}
       className={`${azul ? FONDO_AZUL : FONDO_BEIGE} group relative flex h-full min-h-48 flex-col justify-between gap-4 overflow-hidden rounded-3xl rounded-tr-[3.5rem] p-5 shadow-lg shadow-primario/10 ring-1 ring-borde/70 transition hover:-translate-y-1 hover:shadow-xl`}
     >
-      <Adorno />
+      <Adorno azul={azul} />
       <span
         className={`relative grid h-14 w-14 place-items-center rounded-full shadow-inner ring-4 ring-superficie/60 ${azul ? 'bg-superficie/70 text-primario' : 'bg-dorado-suave text-dorado'}`}
       >

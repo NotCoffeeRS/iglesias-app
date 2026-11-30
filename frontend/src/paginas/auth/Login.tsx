@@ -51,8 +51,8 @@ export default function Login() {
         className="pointer-events-none absolute top-0 right-0 h-80 w-auto -scale-y-100 text-primario opacity-20"
       />
       <Hojas
-        variante="abajo"
-        className="pointer-events-none absolute bottom-0 left-0 h-72 w-auto text-primario opacity-20"
+        variante="alta"
+        className="pointer-events-none absolute bottom-0 left-0 h-80 w-auto -scale-x-100 text-primario opacity-20"
       />
       <div className="relative w-full max-w-sm">
         <div className="mb-8">
