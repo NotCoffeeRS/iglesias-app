@@ -105,11 +105,6 @@ export default function Layout({ menu: menuCompleto }: Props) {
           abierto ? 'translate-x-0 shadow-2xl' : '-translate-x-full',
         ].join(' ')}
       >
-        <Hojas
-          variante="abajo"
-          className="pointer-events-none absolute right-0 bottom-44 h-56 w-auto -scale-x-100 text-lateral-activo opacity-25"
-        />
-
         <div className="relative flex items-start justify-between px-5 pt-6 pb-4">
           <div className="flex-1">
             <MarcaLateral />

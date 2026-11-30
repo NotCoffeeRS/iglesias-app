@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { cerrarSesion } from '../api/auth'
 import { textoCargoEIglesia, useCuenta } from '../paginas/auth/cuenta'
+import Hojas from './Hojas'
 import Icono from './Icono'
 
 /**
@@ -91,6 +92,13 @@ export default function CuentaMenu({
           : 'mt-auto border-t border-borde px-3 py-4'
       }
     >
+      {enLateral && (
+        <Hojas
+          variante="abajo"
+          className="pointer-events-none absolute right-0 bottom-full h-56 w-auto -scale-x-100 text-lateral-activo opacity-25"
+        />
+      )}
+      
       <Link
         to="/perfil"
         onClick={alNavegar}
