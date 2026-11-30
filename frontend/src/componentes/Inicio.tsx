@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
+import fotoIglesia from '../assets/iglesia.jpg'
 import Hojas from './Hojas'
 import Icono from './Icono'
-import IlustracionIglesia from './IlustracionIglesia'
 import LogoIafcj from './LogoIafcj'
 import { SECCIONES_MENU, type EntradaMenu } from './tipos'
 import { useMenuVisible } from './useMenuVisible'
@@ -135,7 +135,11 @@ export default function Inicio({ menu }: { menu: EntradaMenu[] }) {
             </Link>
           </div>
           <div className="relative h-52 md:h-auto md:w-[46%]">
-            <IlustracionIglesia className="absolute inset-0 h-full w-full md:rounded-l-[3rem]" />
+            <img
+              src={fotoIglesia}
+              alt="Iglesia de madera blanca con un alto campanario"
+              className="absolute inset-0 h-full w-full object-cover object-[68%_60%] md:rounded-l-[3rem]"
+            />
           </div>
         </div>
 
