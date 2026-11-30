@@ -100,7 +100,7 @@ export default function Layout({ menu: menuCompleto }: Props) {
       <aside
         className={[
           FONDO_LATERAL,
-          'fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto text-lateral-texto transition-transform duration-200',
+          'fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto text-lateral-texto [scrollbar-color:rgb(255_255_255/0.35)_transparent] [scrollbar-width:thin] transition-transform duration-200',
           'md:sticky md:top-0 md:z-auto md:h-dvh md:w-72 md:shrink-0 md:translate-x-0 md:shadow-none',
           abierto ? 'translate-x-0 shadow-2xl' : '-translate-x-full',
         ].join(' ')}

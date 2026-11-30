@@ -191,3 +191,11 @@
 .hoja-t3 {
   fill: color-mix(in srgb, currentColor 40%, white);
 }
+
+/* Cormorant dibuja los números "antiguos" (el 1 parece una I): se usan números normales. */
+.font-titulo,
+h1,
+h2,
+h3 {
+  font-variant-numeric: lining-nums;
+}
