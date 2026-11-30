@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import { cancelarEvento, listarEventos, type Evento } from '../../api/eventos'
 import { Cargando, ErrorConReintento } from './comunes'
 import {
@@ -135,7 +136,7 @@ function Lista({ eventos }: { eventos: Evento[] }) {
 }
 
 export default function PaginaEventos() {
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   const hoy = hoyEnMerida()
   const { estado, reintentar } = useCarga(() => listarEventos(hoy), 'ver los eventos', hoy)
 

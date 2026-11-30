@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import {
   anularGasto,
   CATEGORIAS,
@@ -191,7 +192,7 @@ function Fila({
 
 export default function PaginaGastos() {
   const hoy = hoyEnMerida()
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   const [periodo, setPeriodo] = useState<Periodo>('mes')
   const [rango, setRango] = useState(() => rangoDe('mes', hoy))
   const [iglesia, setIglesia] = useState('')

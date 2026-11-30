@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import { listarComunicados, type Comunicado } from '../../api/comunicados'
 import { Cargando, ErrorConReintento } from './comunes'
 import {
@@ -55,7 +56,7 @@ function Lista({ comunicados }: { comunicados: Comunicado[] }) {
 }
 
 export default function PaginaComunicados() {
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   const { estado, reintentar } = useCarga(listarComunicados, 'ver los comunicados', 'vigentes')
 
   return (

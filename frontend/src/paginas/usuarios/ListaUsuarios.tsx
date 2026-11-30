@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import Icono from '../../componentes/Icono'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import { listarUsuarios, obtenerYo, type UsuarioResumen } from '../../api/usuarios'
 import { Cargando, ErrorConReintento, SinPermiso } from './comunes'
 import { puedeEditarA, puedeGestionar } from './reglas'
@@ -44,7 +45,7 @@ function Fila({ u, editable }: { u: UsuarioResumen; editable: boolean }) {
 }
 
 export default function ListaUsuarios() {
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   const [busqueda, setBusqueda] = useState('')
   const { estado, reintentar } = useCarga(cargarTodo, 'cargar los usuarios')
 
