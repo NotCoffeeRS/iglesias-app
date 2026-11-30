@@ -34,7 +34,8 @@ function TarjetaEvento({ evento, alCambiar }: { evento: Evento; alCambiar: (e: E
         <div className="min-w-0">
           <h2
             className={
-              'break-words text-lg font-semibold ' + (evento.cancelado ? 'line-through' : '')
+              'break-words text-2xl leading-tight font-semibold ' +
+              (evento.cancelado ? 'line-through' : '')
             }
           >
             {evento.titulo}
@@ -59,7 +60,9 @@ function TarjetaEvento({ evento, alCambiar }: { evento: Evento; alCambiar: (e: E
         {evento.lugar && <span className="text-texto-suave"> · {evento.lugar}</span>}
       </p>
       {evento.descripcion && (
-        <p className="mt-2 whitespace-pre-line break-words">{evento.descripcion}</p>
+        <p className="mt-2 text-sm whitespace-pre-line break-words text-texto-suave">
+          {evento.descripcion}
+        </p>
       )}
 
       {!evento.cancelado && (
