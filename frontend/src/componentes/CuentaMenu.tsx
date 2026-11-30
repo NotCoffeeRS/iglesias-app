@@ -95,10 +95,9 @@ export default function CuentaMenu({
       {enLateral && (
         <Hojas
           variante="abajo"
-          className="pointer-events-none absolute right-0 bottom-full h-56 w-auto -scale-x-100 text-lateral-activo opacity-25"
+          className="pointer-events-none absolute right-0 bottom-full mb-1 h-56 w-auto -scale-x-100 text-lateral-activo opacity-25"
         />
       )}
-      
       <Link
         to="/perfil"
         onClick={alNavegar}
