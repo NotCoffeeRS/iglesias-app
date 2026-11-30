@@ -1,18 +1,19 @@
-import RamaHojas1 from './RamaHojas1'
-import RamaHojas2 from './RamaHojas2'
+import RamaHojasAbajo from './RamaHojas21'
+import RamaHojasArriba from './RamaHojas22'
 
 /**
- * Rama decorativa de hojas (solo adorno: no se lee ni se toca). Toma el color del texto que la
- * rodea (`currentColor`), con tonos más claros mezclados con blanco (ver `.hoja-t*` en index.css),
- * así que se ajusta sola al modo claro y al oscuro.
+ * Rama decorativa de hojas (solo adorno: no se lee ni se toca). Los dibujos ya vienen recortados:
+ * el tallo sale por el borde izquierdo, así que hay que pegarlos a un borde (`left-0` o, con
+ * `-scale-x-100`, `right-0`). Toman el color del texto que los rodea (`currentColor`), con tonos
+ * más claros mezclados con blanco (ver `.hoja-t*` en index.css): se ajustan solos al fondo.
  */
 export default function Hojas({
   className = '',
-  variante = 1,
+  variante = 'abajo',
 }: {
   className?: string
-  variante?: 1 | 2
+  variante?: 'abajo' | 'arriba'
 }) {
-  const Rama = variante === 2 ? RamaHojas2 : RamaHojas1
+  const Rama = variante === 'arriba' ? RamaHojasArriba : RamaHojasAbajo
   return <Rama className={className} />
 }
