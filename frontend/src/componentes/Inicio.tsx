@@ -18,7 +18,7 @@ function Adorno() {
     >
       <span className="absolute -top-12 -right-10 h-36 w-36 rounded-full bg-dorado/10" />
       <span className="absolute top-6 -right-4 h-16 w-16 rounded-full bg-dorado/10" />
-      <Hojas className="absolute -right-3 -bottom-4 h-28 w-auto rotate-[24deg] text-rama opacity-15" />
+      <Hojas className="absolute -right-3 -bottom-4 h-28 w-auto rotate-[24deg] text-primario opacity-15" />
     </span>
   )
 }

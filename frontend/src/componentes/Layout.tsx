@@ -105,7 +105,7 @@ export default function Layout({ menu: menuCompleto }: Props) {
           abierto ? 'translate-x-0 shadow-2xl' : '-translate-x-full',
         ].join(' ')}
       >
-        <Hojas className="pointer-events-none absolute -top-4 -left-6 h-44 w-auto -rotate-12 text-white opacity-15" />
+        <Hojas className="pointer-events-none absolute -top-4 -left-6 h-44 w-auto -rotate-12 text-lateral-activo opacity-25" />
 
         <div className="relative flex items-start justify-between px-5 pt-6 pb-4">
           <div className="flex-1">
@@ -192,8 +192,11 @@ export default function Layout({ menu: menuCompleto }: Props) {
       </aside>
 
       <main className="relative min-w-0 flex-1 overflow-hidden px-4 py-6 md:px-10 md:py-8">
-        <Hojas className="pointer-events-none absolute -top-6 right-0 h-56 w-auto rotate-12 text-rama opacity-30" />
-        <Hojas className="pointer-events-none absolute bottom-0 left-0 hidden h-52 w-auto -scale-x-100 rotate-6 text-rama opacity-20 md:block" />
+        <Hojas className="pointer-events-none absolute -top-6 right-0 h-72 w-auto rotate-12 text-primario opacity-20" />
+        <Hojas
+          variante={2}
+          className="pointer-events-none absolute bottom-0 left-0 hidden h-64 w-auto -scale-x-100 rotate-6 text-primario opacity-15 md:block"
+        />
         <div className="relative mx-auto max-w-6xl">
           <p className="mb-5 hidden items-center gap-2.5 text-texto-suave md:flex">
             <Icono nombre="eventos" className="h-6 w-6" />
