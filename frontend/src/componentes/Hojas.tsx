@@ -32,13 +32,10 @@ export default function Hojas({ className = '' }: { className?: string }) {
         strokeLinecap="round"
       />
       {HOJAS.map((h) => (
-        <ellipse
+        <path
           key={`${h.x}-${h.y}`}
-          cx={h.x}
-          cy={h.y}
-          rx={h.largo / 3.2}
-          ry={h.largo / 1.5}
-          transform={`rotate(${h.giro} ${h.x} ${h.y})`}
+          d={`M0 ${-h.largo / 1.5} C${h.largo / 2.4} ${-h.largo / 4} ${h.largo / 2.8} ${h.largo / 3} 0 ${h.largo / 1.5} C${-h.largo / 2.8} ${h.largo / 3} ${-h.largo / 2.4} ${-h.largo / 4} 0 ${-h.largo / 1.5} Z`}
+          transform={`translate(${h.x} ${h.y}) rotate(${h.giro})`}
         />
       ))}
     </svg>

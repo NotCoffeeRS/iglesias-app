@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Hojas from './Hojas'
 import Icono from './Icono'
 import IlustracionIglesia from './IlustracionIglesia'
 import LogoIafcj from './LogoIafcj'
@@ -7,6 +8,20 @@ import { useMenuVisible } from './useMenuVisible'
 
 const FONDO_BEIGE = 'bg-[linear-gradient(135deg,var(--c-tarjeta-beige-1),var(--c-tarjeta-beige-2))]'
 const FONDO_AZUL = 'bg-[linear-gradient(135deg,var(--c-tarjeta-azul-1),var(--c-tarjeta-azul-2))]'
+
+/** Adorno de las tarjetas: círculos y una hoja suaves en la esquina, para darles relieve. */
+function Adorno() {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+    >
+      <span className="absolute -top-12 -right-10 h-36 w-36 rounded-full bg-dorado/10" />
+      <span className="absolute top-6 -right-4 h-16 w-16 rounded-full bg-dorado/10" />
+      <Hojas className="absolute -right-3 -bottom-4 h-28 w-auto rotate-[24deg] text-rama opacity-15" />
+    </span>
+  )
+}
 
 /** Botón circular con una flecha, al final de cada tarjeta. */
 function Flecha() {
@@ -22,18 +37,19 @@ function TarjetaLateral({ acceso, azul }: { acceso: EntradaMenu; azul: boolean }
   return (
     <Link
       to={acceso.ruta}
-      className={`${azul ? FONDO_AZUL : FONDO_BEIGE} group flex flex-col items-start gap-3 rounded-3xl p-5 shadow-sm ring-1 ring-borde/70 transition hover:-translate-y-0.5 hover:shadow-md xl:flex-row xl:items-center xl:gap-4`}
+      className={`${azul ? FONDO_AZUL : FONDO_BEIGE} group relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl rounded-tr-[3rem] p-5 shadow-lg shadow-primario/10 ring-1 ring-borde/70 transition hover:-translate-y-1 hover:shadow-xl xl:flex-row xl:items-center xl:gap-4`}
     >
-      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-dorado-suave text-dorado">
+      <Adorno />
+      <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-dorado-suave text-dorado shadow-inner ring-4 ring-superficie/60">
         {acceso.icono && <Icono nombre={acceso.icono} className="h-7 w-7" />}
       </span>
-      <span className="min-w-0 flex-1">
+      <span className="relative min-w-0 flex-1">
         <span className="block font-titulo text-2xl leading-tight font-bold">
           {acceso.etiqueta}
         </span>
         <span className="block text-sm leading-snug text-texto-suave">{acceso.descripcion}</span>
       </span>
-      <span className="self-end xl:self-auto">
+      <span className="relative self-end xl:self-auto">
         <Flecha />
       </span>
     </Link>
@@ -45,14 +61,15 @@ function TarjetaAcceso({ acceso, azul }: { acceso: EntradaMenu; azul: boolean })
   return (
     <Link
       to={acceso.ruta}
-      className={`${azul ? FONDO_AZUL : FONDO_BEIGE} group relative flex h-full min-h-44 flex-col justify-between gap-4 rounded-3xl p-5 shadow-sm ring-1 ring-borde/70 transition hover:-translate-y-0.5 hover:shadow-md`}
+      className={`${azul ? FONDO_AZUL : FONDO_BEIGE} group relative flex h-full min-h-48 flex-col justify-between gap-4 overflow-hidden rounded-3xl rounded-tr-[3.5rem] p-5 shadow-lg shadow-primario/10 ring-1 ring-borde/70 transition hover:-translate-y-1 hover:shadow-xl`}
     >
+      <Adorno />
       <span
-        className={`grid h-14 w-14 place-items-center rounded-full ${azul ? 'bg-superficie/70 text-primario' : 'bg-dorado-suave text-dorado'}`}
+        className={`relative grid h-14 w-14 place-items-center rounded-full shadow-inner ring-4 ring-superficie/60 ${azul ? 'bg-superficie/70 text-primario' : 'bg-dorado-suave text-dorado'}`}
       >
         {acceso.icono && <Icono nombre={acceso.icono} className="h-8 w-8" />}
       </span>
-      <span className="flex items-end justify-between gap-3">
+      <span className="relative flex items-end justify-between gap-3">
         <span>
           <span className="block font-titulo text-2xl leading-tight font-bold">
             {acceso.etiqueta}
