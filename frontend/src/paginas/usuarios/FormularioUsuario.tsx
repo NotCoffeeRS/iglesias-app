@@ -195,7 +195,7 @@ function Editor({
       )}
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">Cuenta</h2>
+        <h2 className="text-xl font-semibold">Cuenta</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Etiqueta texto="Nombre completo" error={errores.nombre_completo}>
             <input
@@ -244,7 +244,7 @@ function Editor({
       </section>
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">Cargo e iglesia</h2>
+        <h2 className="text-xl font-semibold">Cargo e iglesia</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Etiqueta texto="Cargo" error={errores.cargo} ayuda={ayudaCargo}>
             {cargoFijo && usuario ? (

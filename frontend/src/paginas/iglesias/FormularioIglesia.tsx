@@ -192,7 +192,7 @@ function Editor({ iglesia }: { iglesia: Iglesia }) {
       )}
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">Datos generales</h2>
+        <h2 className="text-xl font-semibold">Datos generales</h2>
         <Campo etiqueta="Nombre" error={errores.nombre}>
           <input
             value={f.nombre}
@@ -241,7 +241,7 @@ function Editor({ iglesia }: { iglesia: Iglesia }) {
       </section>
 
       <section className="space-y-3 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">Sedes</h2>
+        <h2 className="text-xl font-semibold">Sedes</h2>
         {errores.sedes && <p className="text-sm text-peligro">{errores.sedes}</p>}
         {f.sedes.map((s, i) => (
           <div key={s.clave} className="space-y-3 rounded-2xl bg-superficie-2 p-4">
@@ -305,7 +305,7 @@ function Editor({ iglesia }: { iglesia: Iglesia }) {
       </section>
 
       <section className="space-y-3 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">Redes sociales</h2>
+        <h2 className="text-xl font-semibold">Redes sociales</h2>
         {f.redes.length === 0 && <p className="text-sm text-texto-suave">Sin redes registradas.</p>}
         {f.redes.map((r) => (
           <div key={r.clave} className="space-y-3 rounded-2xl bg-superficie-2 p-4">

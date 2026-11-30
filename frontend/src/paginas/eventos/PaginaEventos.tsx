@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import { cancelarEvento, listarEventos, type Evento } from '../../api/eventos'
 import { Cargando, ErrorConReintento } from './comunes'
 import {
@@ -34,7 +35,8 @@ function TarjetaEvento({ evento, alCambiar }: { evento: Evento; alCambiar: (e: E
         <div className="min-w-0">
           <h2
             className={
-              'break-words text-lg font-semibold ' + (evento.cancelado ? 'line-through' : '')
+              'break-words text-2xl leading-tight font-semibold ' +
+              (evento.cancelado ? 'line-through' : '')
             }
           >
             {evento.titulo}
@@ -59,7 +61,9 @@ function TarjetaEvento({ evento, alCambiar }: { evento: Evento; alCambiar: (e: E
         {evento.lugar && <span className="text-texto-suave"> · {evento.lugar}</span>}
       </p>
       {evento.descripcion && (
-        <p className="mt-2 whitespace-pre-line break-words">{evento.descripcion}</p>
+        <p className="mt-2 text-sm whitespace-pre-line break-words text-texto-suave">
+          {evento.descripcion}
+        </p>
       )}
 
       {!evento.cancelado && (
@@ -132,7 +136,7 @@ function Lista({ eventos }: { eventos: Evento[] }) {
 }
 
 export default function PaginaEventos() {
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   const hoy = hoyEnMerida()
   const { estado, reintentar } = useCarga(() => listarEventos(hoy), 'ver los eventos', hoy)
 

@@ -76,7 +76,7 @@ export default function ListaMenores() {
           {menores.map((m) => (
             <li key={m.id} className="rounded-2xl border border-borde bg-superficie p-5">
               <div className="flex flex-wrap justify-between gap-3">
-                <h2 className="text-lg font-semibold break-words">{m.nombre}</h2>
+                <h2 className="text-2xl leading-tight font-semibold break-words">{m.nombre}</h2>
                 <span className="text-sm text-texto-suave">{m.activo ? 'Activo' : 'Inactivo'}</span>
               </div>
               <p className="mt-1">

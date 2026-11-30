@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import Icono from '../../componentes/Icono'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import { ESTADOS, listarMiembros, type EstadoMiembro } from '../../api/miembros'
 import { obtenerYo } from '../../api/usuarios'
 import { Cargando, ErrorConReintento, EtiquetaEstado } from './comunes'
@@ -10,8 +11,7 @@ import { claseBotonPrincipal, claseCampo, normalizar, useCarga } from './utilida
 const CARGOS_QUE_REGISTRAN = ['presbitero', 'pastor', 'apoyo_pastor']
 
 export default function ListaMiembros() {
-  const ubicacion = useLocation()
-  const aviso = (ubicacion.state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   // El estado sí puede ir en la URL (no es dato personal); la búsqueda por nombre no.
   const [parametros, setParametros] = useSearchParams()
   const estado = (ESTADOS.find((e) => e.clave === parametros.get('estado'))?.clave ?? undefined) as
@@ -154,7 +154,7 @@ export default function ListaMiembros() {
                   to={`/miembros/${m.id}/editar`}
                   className="block px-4 py-3.5 transition-colors hover:bg-resalte"
                 >
-                  <span className="block truncate font-semibold">{m.nombre}</span>
+                  <span className="block truncate text-lg font-semibold">{m.nombre}</span>
                   <span className="mt-1 flex items-center gap-2 text-sm text-texto-suave">
                     <EtiquetaEstado estado={m.estado} />
                     <span className="min-w-0 truncate">

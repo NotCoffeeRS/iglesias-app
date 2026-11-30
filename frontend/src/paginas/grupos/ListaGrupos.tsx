@@ -1,4 +1,5 @@
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import { listarGrupos, TIPOS_GRUPO, type TipoGrupo } from '../../api/grupos'
 import { obtenerYo } from '../../api/usuarios'
 import { Cargando, ErrorConReintento } from './comunes'
@@ -8,8 +9,7 @@ import { claseBotonPrincipal, estiloTipo, nombreTipo, useCarga } from './utilida
 const CARGOS_QUE_CREAN = ['presbitero', 'pastor', 'apoyo_pastor']
 
 export default function ListaGrupos() {
-  const ubicacion = useLocation()
-  const aviso = (ubicacion.state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   const [parametros, setParametros] = useSearchParams()
   const tipo = TIPOS_GRUPO.find((t) => t.clave === parametros.get('tipo'))?.clave as
     TipoGrupo | undefined
@@ -117,7 +117,7 @@ export default function ListaGrupos() {
                   ].join(' ')}
                 >
                   <span className="flex items-start justify-between gap-3">
-                    <span className="font-titulo text-lg font-semibold text-primario">
+                    <span className="font-titulo text-2xl leading-tight font-semibold text-primario">
                       {g.nombre}
                     </span>
                     <span

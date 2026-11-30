@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import {
   anularIngreso,
   listarIglesiasParaIngresos,
@@ -109,7 +110,9 @@ function Fila({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p
-            className={'font-semibold ' + (ingreso.anulado ? 'text-texto-suave line-through' : '')}
+            className={
+              'text-lg font-semibold ' + (ingreso.anulado ? 'text-texto-suave line-through' : '')
+            }
           >
             {nombreTipo(ingreso.tipo)}
             {ingreso.anulado && (
@@ -192,7 +195,7 @@ function Fila({
 
 export default function PaginaIngresos() {
   const hoy = hoyEnMerida()
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   const [periodo, setPeriodo] = useState<Periodo>('mes')
   const [rango, setRango] = useState(() => rangoDe('mes', hoy))
   const [iglesia, setIglesia] = useState('')

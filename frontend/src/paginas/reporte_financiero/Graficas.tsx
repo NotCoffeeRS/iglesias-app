@@ -88,7 +88,7 @@ export function Barras({
 
   return (
     <section className="rounded-3xl border border-borde bg-superficie p-5">
-      <h2 className="text-lg font-semibold">{titulo}</h2>
+      <h2 className="text-xl font-semibold">{titulo}</h2>
       {items.length === 0 ? (
         <p className="mt-2 text-sm text-texto-suave">{vacio}</p>
       ) : (

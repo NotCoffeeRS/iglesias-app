@@ -128,7 +128,7 @@ function Editor({ iglesias }: { iglesias: IglesiaOpcion[] }) {
       )}
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">¿De qué culto?</h2>
+        <h2 className="text-xl font-semibold">¿De qué culto?</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {iglesias.length === 1 ? (
             <div className="text-sm font-semibold">
@@ -181,7 +181,7 @@ function Editor({ iglesias }: { iglesias: IglesiaOpcion[] }) {
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
         <div>
-          <h2 className="text-lg font-semibold">Lo recaudado</h2>
+          <h2 className="text-xl font-semibold">Lo recaudado</h2>
           <p className="text-sm text-texto-suave">
             Escribe solo los tipos que hubo. No se registra quién dio, solo la cantidad.
           </p>

@@ -161,7 +161,7 @@ function HorariosDeSede({ sede }: { sede: SedeResumen }) {
               ) : (
                 <li key={h.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 py-3">
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{nombreTipo(h.tipo)}</p>
+                    <p className="text-lg font-semibold">{nombreTipo(h.tipo)}</p>
                     <p className="text-sm text-texto-suave tabular-nums">
                       {rangoHora(h)}
                       {h.descripcion && <span className="block">{h.descripcion}</span>}

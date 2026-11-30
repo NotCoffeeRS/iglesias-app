@@ -36,6 +36,9 @@ export const ICONOS = {
   comunicados: ['M3 10v4a1 1 0 001 1h2l7 4V5L6 9H4a1 1 0 00-1 1Z', 'M16 9a4 4 0 010 6'],
   buscar: ['M11 4a7 7 0 100 14 7 7 0 000-14Z', 'M20 20l-4-4'],
   flecha: ['M6 9l6 6 6-6'],
+  derecha: ['M9 6l6 6-6 6'],
+  salir: ['M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4', 'M16 17l5-5-5-5', 'M21 12H9'],
+  hoja: ['M5 19C5 11 11 5 19 5c0 8-6 14-14 14Z', 'M5 19L14 10'],
 } as const
 
 export type NombreIcono = keyof typeof ICONOS

@@ -49,7 +49,7 @@ export default function FormularioHorario({
       noValidate
       className="space-y-4 rounded-3xl border-2 border-acento bg-superficie p-5"
     >
-      <h2 className="text-lg font-semibold">{inicial ? 'Editar horario' : 'Nuevo horario'}</h2>
+      <h2 className="text-xl font-semibold">{inicial ? 'Editar horario' : 'Nuevo horario'}</h2>
 
       {error && (
         <p role="alert" className="rounded-xl bg-peligro-fondo px-4 py-2.5 text-peligro">

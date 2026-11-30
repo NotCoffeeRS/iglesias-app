@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useAviso } from '../../componentes/useAviso'
 import { listarComunicados, type Comunicado } from '../../api/comunicados'
 import { Cargando, ErrorConReintento } from './comunes'
 import {
@@ -12,7 +13,7 @@ import {
 function TarjetaComunicado({ comunicado }: { comunicado: Comunicado }) {
   return (
     <li className="rounded-2xl border border-borde bg-superficie p-4">
-      <h2 className="break-words text-lg font-semibold">{comunicado.titulo}</h2>
+      <h2 className="break-words text-2xl leading-tight font-semibold">{comunicado.titulo}</h2>
       <p className="text-sm text-texto-suave">
         <span className="font-semibold text-texto">
           {comunicado.iglesia_id === null
@@ -55,7 +56,7 @@ function Lista({ comunicados }: { comunicados: Comunicado[] }) {
 }
 
 export default function PaginaComunicados() {
-  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
+  const aviso = useAviso()
   const { estado, reintentar } = useCarga(listarComunicados, 'ver los comunicados', 'vigentes')
 
   return (

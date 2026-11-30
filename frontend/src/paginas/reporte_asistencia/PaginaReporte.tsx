@@ -154,7 +154,7 @@ function Panel({
               key={i.iglesia_id}
               className="space-y-3 rounded-2xl border border-borde bg-superficie p-5"
             >
-              <h2 className="text-xl font-semibold">{i.iglesia_nombre}</h2>
+              <h2 className="text-2xl leading-tight font-semibold">{i.iglesia_nombre}</h2>
               <p>
                 {i.asistencias} asistencias · {i.faltas} faltas · {i.registros} registros
               </p>

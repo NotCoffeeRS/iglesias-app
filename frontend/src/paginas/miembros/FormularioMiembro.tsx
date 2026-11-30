@@ -169,7 +169,7 @@ function Editor({ miembro, iglesias }: { miembro?: Miembro; iglesias: IglesiaOpc
       )}
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">Datos personales</h2>
+        <h2 className="text-xl font-semibold">Datos personales</h2>
         <Etiqueta texto="Nombre completo" error={errores.nombre}>
           <input autoComplete="off" {...props('nombre')} />
         </Etiqueta>
@@ -200,7 +200,7 @@ function Editor({ miembro, iglesias }: { miembro?: Miembro; iglesias: IglesiaOpc
       </section>
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">En la iglesia</h2>
+        <h2 className="text-xl font-semibold">En la iglesia</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {iglesias.length === 1 ? (
             <div className="text-sm font-semibold">

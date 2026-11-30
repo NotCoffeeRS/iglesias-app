@@ -108,7 +108,7 @@ function Editor({ iglesias }: { iglesias: IglesiaOpcion[] }) {
       )}
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">¿En qué se gastó?</h2>
+        <h2 className="text-xl font-semibold">¿En qué se gastó?</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {iglesias.length === 1 ? (
             <div className="text-sm font-semibold">
