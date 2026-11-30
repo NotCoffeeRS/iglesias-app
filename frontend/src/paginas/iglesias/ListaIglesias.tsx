@@ -51,7 +51,7 @@ export default function ListaIglesias() {
                     </span>
                   )}
                   <span className="min-w-0">
-                    <span className="block font-titulo text-lg font-semibold text-primario">
+                    <span className="block font-titulo text-2xl leading-tight font-semibold text-primario">
                       {iglesia.nombre}
                     </span>
                     {iglesia.pastor && (

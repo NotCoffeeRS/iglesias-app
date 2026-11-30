@@ -75,7 +75,7 @@ function Horarios({ horarios }: { horarios: HorarioPublico[] }) {
 function Sede({ sede, unica }: { sede: SedePublica; unica: boolean }) {
   return (
     <section className="rounded-2xl bg-superficie-2 p-4">
-      {!unica && <h3 className="text-lg font-semibold">{sede.nombre}</h3>}
+      {!unica && <h3 className="text-xl font-semibold">{sede.nombre}</h3>}
       <p className={unica ? 'text-texto-suave' : 'mt-0.5 text-texto-suave'}>{sede.direccion}</p>
       {esEnlaceSeguro(sede.enlace_maps) && (
         <a

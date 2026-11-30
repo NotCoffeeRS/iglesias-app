@@ -66,7 +66,7 @@ function Integrantes({ grupo, gestor }: { grupo: GrupoAsignaciones; gestor: bool
   return (
     <section className="space-y-5">
       <div>
-        <h2 className="text-xl font-semibold">{grupo.nombre}</h2>
+        <h2 className="text-2xl leading-tight font-semibold">{grupo.nombre}</h2>
         <p className="text-sm text-texto-suave">
           {grupo.iglesia_nombre} ·{' '}
           {TIPOS_GRUPO.find((t) => t.clave === grupo.tipo)?.nombre ?? 'Grupo'}

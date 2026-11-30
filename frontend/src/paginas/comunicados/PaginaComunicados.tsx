@@ -13,7 +13,7 @@ import {
 function TarjetaComunicado({ comunicado }: { comunicado: Comunicado }) {
   return (
     <li className="rounded-2xl border border-borde bg-superficie p-4">
-      <h2 className="break-words text-lg font-semibold">{comunicado.titulo}</h2>
+      <h2 className="break-words text-2xl leading-tight font-semibold">{comunicado.titulo}</h2>
       <p className="text-sm text-texto-suave">
         <span className="font-semibold text-texto">
           {comunicado.iglesia_id === null

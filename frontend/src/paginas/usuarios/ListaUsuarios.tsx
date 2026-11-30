@@ -17,7 +17,7 @@ async function cargarTodo() {
 function Fila({ u, editable }: { u: UsuarioResumen; editable: boolean }) {
   const contenido = (
     <>
-      <span className="block truncate font-semibold">{u.nombre_completo}</span>
+      <span className="block truncate text-lg font-semibold">{u.nombre_completo}</span>
       <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-texto-suave">
         <span className="rounded-full bg-acento px-2.5 py-0.5 text-xs font-semibold text-acento-texto">
           {nombreCargo(u.cargo)}

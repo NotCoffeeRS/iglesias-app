@@ -210,7 +210,7 @@ function Editor({ grupo, iglesias }: { grupo?: Grupo; iglesias: Opcion[] }) {
       )}
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">Grupo</h2>
+        <h2 className="text-xl font-semibold">Grupo</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Etiqueta texto="Tipo" error={errores.tipo}>
             <select
@@ -265,7 +265,7 @@ function Editor({ grupo, iglesias }: { grupo?: Grupo; iglesias: Opcion[] }) {
       </section>
 
       <section className="space-y-4 rounded-3xl border border-borde bg-superficie p-5">
-        <h2 className="text-lg font-semibold">Quién lo dirige</h2>
+        <h2 className="text-xl font-semibold">Quién lo dirige</h2>
         {f.iglesia_id ? (
           <Personas iglesiaId={f.iglesia_id} f={f} errores={errores} cambiar={cambiar} />
         ) : (

@@ -110,7 +110,9 @@ function Fila({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p
-            className={'font-semibold ' + (ingreso.anulado ? 'text-texto-suave line-through' : '')}
+            className={
+              'text-lg font-semibold ' + (ingreso.anulado ? 'text-texto-suave line-through' : '')
+            }
           >
             {nombreTipo(ingreso.tipo)}
             {ingreso.anulado && (

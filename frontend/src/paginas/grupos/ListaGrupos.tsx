@@ -117,7 +117,7 @@ export default function ListaGrupos() {
                   ].join(' ')}
                 >
                   <span className="flex items-start justify-between gap-3">
-                    <span className="font-titulo text-lg font-semibold text-primario">
+                    <span className="font-titulo text-2xl leading-tight font-semibold text-primario">
                       {g.nombre}
                     </span>
                     <span

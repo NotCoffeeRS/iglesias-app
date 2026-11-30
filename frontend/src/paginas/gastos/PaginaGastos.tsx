@@ -108,7 +108,11 @@ function Fila({
     <li className="px-4 py-3.5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className={'font-semibold ' + (gasto.anulado ? 'text-texto-suave line-through' : '')}>
+          <p
+            className={
+              'text-lg font-semibold ' + (gasto.anulado ? 'text-texto-suave line-through' : '')
+            }
+          >
             {nombreCategoria(gasto.categoria)}
             {gasto.anulado && (
               <span className="ml-2 rounded-full border border-borde px-2 py-0.5 align-middle text-xs font-semibold no-underline">
